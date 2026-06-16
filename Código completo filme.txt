@@ -1,0 +1,37 @@
+create database filme;
+use filme;
+
+create table filmes ( 
+   cod_filme integer not null auto_increment primary key,
+   nome_filme varchar(60) not null,
+   categoria varchar(45),
+   valor_dia decimal(10, 2)
+);
+
+insert into filmes (nome_filme, categoria, valor_dia) values ('Orgulho e Preconceito', 'Romance', 20.50);
+insert into filmes (nome_filme, categoria, valor_dia) values ('Anjos da Noite - Evolução', 'Acao', 25.00);
+insert into filmes (nome_filme, categoria, valor_dia) values ('10 Coisas que Eu Odeio em Você', 'Comedia', 25.00);
+insert into filmes (nome_filme, categoria, valor_dia) values ('Os Viajantes do Tempo', 'Comedia', 24.50);
+insert into filmes (nome_filme, categoria, valor_dia) values ('Tempo de Glória', 'Acao', 25.00);
+insert into filmes (nome_filme, categoria, valor_dia) values ('A Vila', 'Suspense', 35.00);
+insert into filmes (nome_filme, categoria, valor_dia) values ('Sem Destino', 'Acao', 24.00);
+insert into filmes(nome_filme, categoria, valor_dia) values ('Beleza Roubada', 'Romance', 24.50);
+insert into filmes (nome_filme, categoria, valor_dia) values ('Agente 86', 'Comedia', 25.00);
+insert into filmes (nome_filme, categoria, valor_dia) values ('Horton e o mundo dos quem', 'Infantil', 24.50);
+insert into filmes (nome_filme, categoria, valor_dia) values ('American Hauting', 'Suspense', 35.50);
+insert into filmes (nome_filme, categoria, valor_dia) values ('Eu, eu mesmo e Irene', 'Comedia', 35.00);
+ 
+
+select * from filmes where nome_filme like 'A%';
+select * from filmes where categoria='Comedia';
+select * from filmes where valor_dia <= 24.50;
+select count(cod_filme) from filmes where categoria='Acao';
+select cod_filme from filmes order by valor_dia desc limit 1;
+select * from filmes where nome_filme like 'O%' and categoria='Romance';
+select * from filmes order by nome_filme asc;
+select * from filmes order by valor_dia desc;
+select count(*) from filmes;
+select avg(valor_dia) from filmes;
+select * from filmes where categoria in('Infantil', 'Comedia');
+select * from filmes where valor_dia >= 25.00 and valor_dia <= 30.50;
+
